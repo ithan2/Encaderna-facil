@@ -3066,5 +3066,23 @@
       hydrateSlotImages();
     });
   </script>
+
+  <script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const supported = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck'];
+  for (const link of document.querySelectorAll('a[href]')) {
+    let url;
+    try { url = new URL(link.getAttribute('href'), document.baseURI); } catch { continue; }
+    if (url.origin !== 'https://pay.cakto.com.br' || !['/orxfr2d_1396621','/32zwu6d'].includes(url.pathname)) continue;
+    let changed = false;
+    for (const key of supported) {
+      const value = params.get(key)?.trim();
+      if (value && !url.searchParams.has(key)) { url.searchParams.set(key,value); changed = true; }
+    }
+    if(changed) link.href = url.href;
+  }
+})();
+  </script>
 </body>
 </html>
