@@ -298,77 +298,10 @@
       }
     };
   </script>
-  <!-- Meta Pixel Code -->
   <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2423285254825725');
-  fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {
-    content_name: 'Encaderna Fácil 2027',
-    content_category: 'Produto digital',
-    content_type: 'product',
-    content_ids: ['encaderna-facil-2027']
-  });
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=2423285254825725&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
-
-  <!-- Meta Pixel: eventos adicionais da jornada -->
-  <script>
-    (function () {
-      var trackedScrollDepths = {};
-      var pixelReady = function () {
-        return typeof window.fbq === 'function';
-      };
-
-      // Os botões levam diretamente ao checkout da Cakto; por isso,
-      // InitiateCheckout é o evento correto (não AddToCart).
-      document.addEventListener('click', function (event) {
-        var link = event.target.closest('a[data-pixel-checkout]');
-        if (!link) return;
-
-        var plan = link.getAttribute('data-pixel-checkout');
-        var value = Number(link.getAttribute('data-pixel-value') || 0);
-
-        if (pixelReady()) {
-          // Evento personalizado para o clique no plano. O InitiateCheckout
-          // será enviado pela própria Cakto ao abrir o checkout, evitando duplicidade.
-          window.fbq('trackCustom', 'SelectPlan', {
-            plan: plan,
-            value: value,
-            currency: 'BRL'
-          });
-        }
-        // O checkout abre em nova aba; a página atual permanece aberta
-        // para permitir o envio dos eventos do Pixel.
-      }, true);
-
-      // Eventos personalizados de profundidade de rolagem.
-      function trackScrollDepth() {
-        if (!pixelReady()) return;
-        var doc = document.documentElement;
-        var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        var percent = Math.round((window.scrollY / maxScroll) * 100);
-        [25, 50, 75, 90].forEach(function (depth) {
-          if (percent >= depth && !trackedScrollDepths[depth]) {
-            trackedScrollDepths[depth] = true;
-            window.fbq('trackCustom', 'ScrollDepth', { percent: depth });
-          }
-        });
-      }
-
-      window.addEventListener('scroll', trackScrollDepth, { passive: true });
-      window.addEventListener('load', trackScrollDepth);
-    })();
+    (function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
+    var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;
+    e.head.appendChild(js)})(window,document,'trk','https://track.portalavante.com/api/t/tracker.js','77c0b850-01f9-4ec2-b9fa-dc9bb453ec29');
   </script>
 
 </head>
@@ -1098,7 +1031,7 @@
               <span class="text-base mt-1.5 mr-0.5">R$</span>
               <span class="text-5xl tracking-tight">17,00</span>
             </div>
-            <a href="https://pay.cakto.com.br/orxfr2d_1396621" target="_blank" rel="noopener" data-pixel-checkout="basic" data-pixel-value="17.00" class="block text-center w-full bg-emeraldBtn hover:bg-emeraldHover text-white font-display font-bold text-sm uppercase tracking-wide py-4 px-6 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+            <a href="https://pay.cakto.com.br/orxfr2d_1396621" target="_blank" rel="noopener" class="block text-center w-full bg-emeraldBtn hover:bg-emeraldHover text-white font-display font-bold text-sm uppercase tracking-wide py-4 px-6 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
               COMPRAR AGORA →
             </a>
           </div>
@@ -1163,7 +1096,7 @@
               <span class="text-base mt-1.5 mr-0.5">R$</span>
               <span class="text-5xl tracking-tight">47,00</span>
             </div>
-            <a href="https://pay.cakto.com.br/32zwu6d" target="_blank" rel="noopener" data-pixel-checkout="premium" data-pixel-value="47.00" class="block text-center w-full bg-emeraldBtn hover:bg-emeraldHover text-white font-display font-bold text-sm uppercase tracking-wide py-4 px-6 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+            <a href="https://pay.cakto.com.br/32zwu6d" target="_blank" rel="noopener" class="block text-center w-full bg-emeraldBtn hover:bg-emeraldHover text-white font-display font-bold text-sm uppercase tracking-wide py-4 px-6 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
               COMPRAR AGORA →
             </a>
           </div>
