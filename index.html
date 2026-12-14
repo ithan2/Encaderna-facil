@@ -310,14 +310,29 @@
   <!-- =========================================================
        1. HERO SECTION
        ========================================================= -->
-  <section class="relative bg-gradient-to-b from-[#FBF4F2] to-[#FAF5F3] pt-10 pb-16 md:pt-16 md:pb-24">
+  <section class="enc-ref-hero relative bg-gradient-to-b from-[#FBF4F2] to-[#FAF5F3] pt-10 pb-16 md:pt-16 md:pb-24">
+<style>
+@media(max-width:767px){
+  .enc-ref-hero{padding-block:16px 24px}
+  .enc-ref-hero .enc-ref-grid{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:10px;text-align:center}
+  .enc-ref-hero .enc-ref-copy{display:contents}
+  .enc-ref-hero .enc-ref-pill,.enc-ref-hero h1,.enc-ref-hero .enc-ref-desc,.enc-ref-hero .enc-ref-price{margin:0}
+  .enc-ref-hero .enc-ref-pill{grid-row:1;max-width:100%;padding:.42rem .6rem}
+  .enc-ref-hero h1{grid-row:2;font-size:clamp(1.75rem,7.5vw,2.8rem);line-height:1.07;text-wrap:balance}
+  .enc-ref-hero h1 br{display:none}
+  .enc-ref-hero .enc-ref-desc{grid-row:3;font-size:clamp(.85rem,3.55vw,1rem);line-height:1.42;max-width:40ch}
+  .enc-ref-hero .enc-ref-art{grid-row:4;width:92%;max-width:420px;margin-top:4px}
+  .enc-ref-hero .enc-ref-price{grid-row:5;margin-top:4px}
+  .enc-ref-hero .enc-ref-price>div{justify-content:center}
+}
+</style>
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div class="enc-ref-grid grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         
         <!-- Left Copy Column -->
-        <div class="lg:col-span-6 flex flex-col items-start text-left">
+        <div class="enc-ref-copy lg:col-span-6 flex flex-col items-start text-left">
           <!-- WhatsApp Pill Badge -->
-          <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-[#EFE3E6] mb-6">
+          <div class="enc-ref-pill inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-[#EFE3E6] mb-6">
             <span class="w-4 h-4 rounded-full bg-[#25D366] flex items-center justify-center text-white shrink-0">
               <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
             </span>
@@ -335,12 +350,12 @@
           </h1>
 
           <!-- Subtitle -->
-          <p class="text-plumLight text-[0.95rem] sm:text-base leading-relaxed mb-6 max-w-md">
+          <p class="enc-ref-desc text-plumLight text-[0.95rem] sm:text-base leading-relaxed mb-6 max-w-md">
             Agendas datadas 2027, agendas permanentes, planners, capas e contracapas, cadernos, calendários, bloquinhos, divisórias e muito mais.
           </p>
 
           <!-- Price Block -->
-          <div class="mb-6">
+          <div class="enc-ref-price mb-6">
             <p class="text-xs sm:text-sm font-medium text-plumLight mb-0.5">
               De <span class="text-berry line-through font-semibold">R$ 97,00</span> por apenas
             </p>
@@ -352,7 +367,7 @@
         </div>
 
         <!-- Right Visual Showcase Card (Craft Desk Composition + imagens/hero.webp auto-loader) -->
-        <div class="lg:col-span-6">
+        <div class="enc-ref-art lg:col-span-6">
           <div data-img-slot="hero" class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#F6E4E7] aspect-[4/3] group">
             <!-- Real local image if user saves imagens/hero.webp (auto-hides if missing) -->
             <img
@@ -1017,12 +1032,24 @@
       <!-- Two Pricing Cards -->
       <style>
   @media (max-width: 767px) {
-    #planos .enc-planos-original { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 2.5vw, 14px); }
-    #planos .enc-planos-original > div { min-width: 0; padding: clamp(9px, 3vw, 21px); }
-    #planos .enc-planos-original .text-5xl { font-size: clamp(1.25rem, 6.4vw, 2.5rem); }
-    #planos .enc-planos-original [data-pixel-checkout] { padding-inline: .25rem; font-size: clamp(.69rem, 2.6vw, .84rem); }
-    #planos .enc-planos-original h3 { font-size: clamp(1.02rem, 4.3vw, 1.5rem); }
-    #planos .enc-planos-original span { overflow-wrap: anywhere; }
+    #planos {padding-block: 27px 32px;}
+    #planos > div {padding-inline: clamp(9px, 3vw, 18px);}
+    #planos > div > div:first-child {margin-bottom: 20px;}
+    #planos .enc-planos-original {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2vw,12px);}
+    #planos .enc-planos-original > div {min-width:0;padding:clamp(8px,2.65vw,15px);border-radius:clamp(14px,5vw,24px);}
+    #planos .enc-planos-original h3 {font-size:clamp(1.04rem,4.2vw,1.5rem);line-height:1.15;margin-bottom:.24rem;}
+    #planos .enc-planos-original h3 + p {margin-bottom:.48rem;line-height:1.25;font-size:clamp(.73rem,2.95vw,.85rem);}
+    #planos .enc-planos-original li {line-height:1.28;font-size:clamp(.73rem,3.0vw,.86rem);gap:5px;align-items:flex-start;}
+    #planos .enc-planos-original li+li {margin-top:.31rem;}
+    #planos .enc-planos-original li > span:first-child {width:.85rem;height:.85rem;flex-shrink:0;}
+    #planos .enc-planos-original li > span:last-child {min-width:0;overflow-wrap:anywhere;}
+    #planos .enc-planos-original .my-5 {margin-block:.58rem .3rem;padding-top:.5rem;}
+    #planos .enc-planos-original > div > div:last-child {padding-top:.48rem;margin-top:.33rem;}
+    #planos .enc-planos-original > div > div:last-child > p {font-size:clamp(.64rem,2.4vw,.73rem);line-height:1.2;}
+    #planos .enc-planos-original .leading-none {margin-bottom:.43rem;align-items:baseline;}
+    #planos .enc-planos-original .text-5xl {font-size:clamp(1.4rem,6.9vw,2.15rem);}
+    #planos .enc-planos-original a[href] {min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.35rem .2rem;font-size:clamp(.69rem,2.6vw,.86rem);line-height:1.15;letter-spacing:0;}
+    #planos .enc-planos-original .tracking-widest {font-size:.62rem;white-space:nowrap;letter-spacing:.035em;padding-inline:.45rem;}
   }
 </style>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-3xl mx-auto enc-planos-original">
