@@ -719,6 +719,26 @@
       <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         <!-- Populated cleanly via JS with custom stationery photography mockups -->
       </div>
+      <details class="enc-acervo-extra">
+        <summary>
+          <span class="enc-acervo-more">Ver mais exemplos do acervo</span>
+          <span class="enc-acervo-less">Ocultar exemplos do acervo</span>
+        </summary>
+        <div id="categories-grid-more" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      </details>
+      <style>
+        .enc-acervo-extra { margin-top: 1.25rem; }
+        .enc-acervo-extra > summary {
+          width: fit-content; max-width: 100%; min-height: 44px; margin-inline: auto;
+          padding: .65rem 1rem; border: 1px solid #e8c6d1; border-radius: 999px;
+          background: #fff; color: #903451; cursor: pointer; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere;
+        }
+        .enc-acervo-extra > summary:focus-visible { outline: 2px solid #903451; outline-offset: 3px; }
+        .enc-acervo-extra[open] > summary { margin-bottom: 1rem; }
+        .enc-acervo-extra[open] .enc-acervo-more,
+        .enc-acervo-extra:not([open]) .enc-acervo-less { display: none; }
+      </style>
     </div>
   </section>
 
@@ -2794,7 +2814,7 @@
 
     function initCategories() {
       const grid = document.getElementById('categories-grid');
-      grid.innerHTML = categoriesData.map(cat => {
+      const cards = categoriesData.map(cat => {
         const slotId = `cat-${cat.num}`;
         return `
         <div data-img-slot="${slotId}" class="bg-white rounded-3xl overflow-hidden shadow-card border border-[#F2E5E8] flex flex-col hover:-translate-y-1 transition-transform duration-300">
@@ -2818,7 +2838,9 @@
             </p>
           </div>
         </div>
-      `}).join('');
+      `});
+      grid.innerHTML = cards.slice(0, 1).join('');
+      document.getElementById('categories-grid-more').innerHTML = cards.slice(1).join('');
     }
 
     /* ---------------------------------------------------------
