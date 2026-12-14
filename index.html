@@ -995,7 +995,17 @@
       </div>
 
       <!-- Two Pricing Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-3xl mx-auto">
+      <style>
+  @media (max-width: 767px) {
+    #planos .enc-planos-original { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 2.5vw, 14px); }
+    #planos .enc-planos-original > div { min-width: 0; padding: clamp(9px, 3vw, 21px); }
+    #planos .enc-planos-original .text-5xl { font-size: clamp(1.25rem, 6.4vw, 2.5rem); }
+    #planos .enc-planos-original [data-pixel-checkout] { padding-inline: .25rem; font-size: clamp(.69rem, 2.6vw, .84rem); }
+    #planos .enc-planos-original h3 { font-size: clamp(1.02rem, 4.3vw, 1.5rem); }
+    #planos .enc-planos-original span { overflow-wrap: anywhere; }
+  }
+</style>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-3xl mx-auto enc-planos-original">
         
         <!-- Left Card: Básico -->
         <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-soft border border-[#EFE2E5] flex flex-col justify-between">
